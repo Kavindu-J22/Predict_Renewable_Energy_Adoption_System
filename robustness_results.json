@@ -1,0 +1,576 @@
+{
+    "Global": {
+        "Pooled_OLS": {
+            "params": {
+                "const": 60.69830810427255,
+                "Financial_Development": -0.14566318991437752,
+                "GDP_per_Capita": 0.0006361323610446747,
+                "Trade_Openness": -0.1098530825556861,
+                "FDI": -0.025202340912822977,
+                "Urbanization": -0.4015697606611901,
+                "Inflation": -0.12356708301219088,
+                "Energy_Intensity": 2.8476560831039555,
+                "CO2_Emissions": -2.119271122919487
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.0,
+                "GDP_per_Capita": 0.0,
+                "Trade_Openness": 0.0,
+                "FDI": 0.7302842106655887,
+                "Urbanization": 0.0,
+                "Inflation": 0.0007619499266899865,
+                "Energy_Intensity": 0.0,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.5466761204820456
+        },
+        "Fixed_Effects": {
+            "params": {
+                "const": 60.05029542769619,
+                "Financial_Development": -0.04069268662417816,
+                "GDP_per_Capita": 0.00036379359781369124,
+                "Trade_Openness": 0.018018666860248802,
+                "FDI": -0.1563371378576391,
+                "Urbanization": -0.5217010835939178,
+                "Inflation": -0.014056327496840559,
+                "Energy_Intensity": 0.29930776797357955,
+                "CO2_Emissions": -0.479370690383112
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 2.168753621134556e-09,
+                "GDP_per_Capita": 0.0,
+                "Trade_Openness": 0.0007008433377893031,
+                "FDI": 1.4446221996422537e-12,
+                "Urbanization": 0.0,
+                "Inflation": 0.2734624542395898,
+                "Energy_Intensity": 8.040023646849193e-08,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.26170251557578605
+        },
+        "Random_Effects": {
+            "params": {
+                "const": 61.7473754571043,
+                "Financial_Development": -0.04365158599471263,
+                "GDP_per_Capita": 0.0003373810550322596,
+                "Trade_Openness": 0.013828152743842597,
+                "FDI": -0.1604497285165839,
+                "Urbanization": -0.5322758104320767,
+                "Inflation": -0.01604913347202506,
+                "Energy_Intensity": 0.30890238469077475,
+                "CO2_Emissions": -0.5305415881856836
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 1.339701682923078e-10,
+                "GDP_per_Capita": 0.0,
+                "Trade_Openness": 0.009035725732366329,
+                "FDI": 5.46007683510652e-13,
+                "Urbanization": 0.0,
+                "Inflation": 0.21455102851000496,
+                "Energy_Intensity": 3.4719668029481454e-08,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.2673354466864939
+        },
+        "Hausman_Test": {
+            "statistic": 6.849395025647163,
+            "p_value": 0.6527960838868523,
+            "preferred_model": "Random_Effects"
+        }
+    },
+    "High_Income": {
+        "Pooled_OLS": {
+            "params": {
+                "const": 12.875878746387883,
+                "Financial_Development": -0.03623868850638894,
+                "GDP_per_Capita": 0.00040473650911200147,
+                "Trade_Openness": -0.024576115004317448,
+                "FDI": -0.5053441732594751,
+                "Urbanization": 0.014981070083094957,
+                "Inflation": 0.028252983174641113,
+                "Energy_Intensity": 2.989174385077916,
+                "CO2_Emissions": -1.5470075166908792
+            },
+            "pvalues": {
+                "const": 9.252920651903196e-10,
+                "Financial_Development": 0.00018400307299515362,
+                "GDP_per_Capita": 0.0,
+                "Trade_Openness": 0.0004311496495050804,
+                "FDI": 6.661338147750939e-16,
+                "Urbanization": 0.5723158661474383,
+                "Inflation": 0.785969278841264,
+                "Energy_Intensity": 0.0,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.41320513564052397
+        },
+        "Fixed_Effects": {
+            "params": {
+                "const": -22.82404789026079,
+                "Financial_Development": 0.0018015169884142682,
+                "GDP_per_Capita": 0.00016215161850961204,
+                "Trade_Openness": 0.06374858423236196,
+                "FDI": -0.11934545886316955,
+                "Urbanization": 0.4070672670571309,
+                "Inflation": -0.04375740316729238,
+                "Energy_Intensity": -0.6846055539021261,
+                "CO2_Emissions": -0.11643869213865476
+            },
+            "pvalues": {
+                "const": 5.405131897617821e-10,
+                "Financial_Development": 0.744094502834828,
+                "GDP_per_Capita": 2.3092638912203256e-14,
+                "Trade_Openness": 0.0,
+                "FDI": 4.229014916035112e-10,
+                "Urbanization": 2.220446049250313e-16,
+                "Inflation": 0.16138155842875834,
+                "Energy_Intensity": 7.582789729454475e-09,
+                "CO2_Emissions": 0.0018878122689722776
+            },
+            "rsquared": 0.44378739565427616
+        },
+        "Random_Effects": {
+            "params": {
+                "const": -15.34694662452642,
+                "Financial_Development": 0.0003279984476441542,
+                "GDP_per_Capita": 0.00016190582488368916,
+                "Trade_Openness": 0.059601455955810054,
+                "FDI": -0.1356277936389103,
+                "Urbanization": 0.3206152539553475,
+                "Inflation": -0.052291287610133325,
+                "Energy_Intensity": -0.6336152188284409,
+                "CO2_Emissions": -0.1585817448701498
+            },
+            "pvalues": {
+                "const": 5.909311211804713e-05,
+                "Financial_Development": 0.9535278049965767,
+                "GDP_per_Capita": 3.730349362740526e-14,
+                "Trade_Openness": 0.0,
+                "FDI": 3.645528323659164e-12,
+                "Urbanization": 2.2946089472952735e-12,
+                "Inflation": 0.10311515355114809,
+                "Energy_Intensity": 1.5948935416787435e-07,
+                "CO2_Emissions": 2.9774894136913588e-05
+            },
+            "rsquared": 0.4090538975642526
+        },
+        "Hausman_Test": {
+            "statistic": 400.3812967531302,
+            "p_value": 1.1358899741500983e-80,
+            "preferred_model": "Fixed_Effects"
+        }
+    },
+    "Upper_Middle_Income": {
+        "Pooled_OLS": {
+            "params": {
+                "const": 34.543105800691336,
+                "Financial_Development": 0.0438941069572501,
+                "GDP_per_Capita": -0.00033142682622184534,
+                "Trade_Openness": -0.11855895922739051,
+                "FDI": 0.9000059846314592,
+                "Urbanization": 0.11575716340469767,
+                "Inflation": -0.22958961316582216,
+                "Energy_Intensity": -0.09991341250552137,
+                "CO2_Emissions": -3.0738342119080833
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.015646542989358636,
+                "GDP_per_Capita": 0.28893310177217035,
+                "Trade_Openness": 1.0351230983474125e-10,
+                "FDI": 1.543447352148064e-07,
+                "Urbanization": 0.004718324756908698,
+                "Inflation": 1.1049670787022237e-05,
+                "Energy_Intensity": 0.7737566539385008,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.2971969659243444
+        },
+        "Fixed_Effects": {
+            "params": {
+                "const": 53.19306243075926,
+                "Financial_Development": -0.06604996768703911,
+                "GDP_per_Capita": -0.0005763471177987957,
+                "Trade_Openness": -0.044837975846973244,
+                "FDI": 0.06371895087474178,
+                "Urbanization": -0.35311819572561004,
+                "Inflation": -0.0925693459165198,
+                "Energy_Intensity": -0.12418442569443174,
+                "CO2_Emissions": 0.2101233653687774
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.0016358777450602435,
+                "GDP_per_Capita": 0.0065075321924803475,
+                "Trade_Openness": 4.0738548485297343e-05,
+                "FDI": 0.29478322576840377,
+                "Urbanization": 4.440892098500626e-16,
+                "Inflation": 2.6182977097555238e-06,
+                "Energy_Intensity": 0.3557871060277802,
+                "CO2_Emissions": 0.1835887345817191
+            },
+            "rsquared": 0.25374473076587767
+        },
+        "Random_Effects": {
+            "params": {
+                "const": 52.86672953062779,
+                "Financial_Development": -0.06433497117445207,
+                "GDP_per_Capita": -0.0006016845981118863,
+                "Trade_Openness": -0.04697412088152941,
+                "FDI": 0.07277727516833074,
+                "Urbanization": -0.3380005866605383,
+                "Inflation": -0.09191581560001115,
+                "Energy_Intensity": -0.15438011003742086,
+                "CO2_Emissions": 0.1440347624504161
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.0015720219493369214,
+                "GDP_per_Capita": 0.004184323162670589,
+                "Trade_Openness": 1.66037379827344e-05,
+                "FDI": 0.23272309633060928,
+                "Urbanization": 1.3322676295501878e-15,
+                "Inflation": 3.166374404450778e-06,
+                "Energy_Intensity": 0.2514678854435146,
+                "CO2_Emissions": 0.35796323763281834
+            },
+            "rsquared": 0.2425370329465264
+        },
+        "Hausman_Test": {
+            "statistic": 60.65394623586101,
+            "p_value": 1.0028306266077725e-09,
+            "preferred_model": "Fixed_Effects"
+        }
+    },
+    "Lower_Middle_Income": {
+        "Pooled_OLS": {
+            "params": {
+                "const": 49.62704031909669,
+                "Financial_Development": 0.024767497914660146,
+                "GDP_per_Capita": 0.0034598277106616154,
+                "Trade_Openness": -0.08663268949461288,
+                "FDI": 0.5230327429159156,
+                "Urbanization": -0.10608467132980191,
+                "Inflation": 0.3500285310253944,
+                "Energy_Intensity": 3.6769660605776413,
+                "CO2_Emissions": -22.07283770129923
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.37281956841484876,
+                "GDP_per_Capita": 3.4134492077342315e-07,
+                "Trade_Openness": 1.0702772001991434e-11,
+                "FDI": 0.0032474064926055757,
+                "Urbanization": 0.0008087055447663083,
+                "Inflation": 7.970364368503624e-10,
+                "Energy_Intensity": 0.0,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.6707501931170909
+        },
+        "Fixed_Effects": {
+            "params": {
+                "const": 80.7438988412483,
+                "Financial_Development": -0.032462608838105644,
+                "GDP_per_Capita": -0.0024937510887814876,
+                "Trade_Openness": -0.011642797390316323,
+                "FDI": -0.02422769668334176,
+                "Urbanization": -0.5268171109141353,
+                "Inflation": 0.1620418523311898,
+                "Energy_Intensity": 0.259699352253667,
+                "CO2_Emissions": -5.763055656763695
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.07115745233070059,
+                "GDP_per_Capita": 1.3364714359642704e-06,
+                "Trade_Openness": 0.1836262838033278,
+                "FDI": 0.6589846332068321,
+                "Urbanization": 0.0,
+                "Inflation": 2.3572255258841324e-11,
+                "Energy_Intensity": 0.017411615325861884,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.6078368804820338
+        },
+        "Random_Effects": {
+            "params": {
+                "const": 79.83896863404577,
+                "Financial_Development": -0.03491735559098586,
+                "GDP_per_Capita": -0.0024105376251482248,
+                "Trade_Openness": -0.012300607104066486,
+                "FDI": -0.018514481866471037,
+                "Urbanization": -0.5081034551799994,
+                "Inflation": 0.1652028424033858,
+                "Energy_Intensity": 0.30663090173445184,
+                "CO2_Emissions": -5.997235579852392
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.052390066564050874,
+                "GDP_per_Capita": 2.851195136432949e-06,
+                "Trade_Openness": 0.16121329596684086,
+                "FDI": 0.7391000575706914,
+                "Urbanization": 0.0,
+                "Inflation": 1.4658274594125942e-11,
+                "Energy_Intensity": 0.005208404504378095,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.5996030740506137
+        },
+        "Hausman_Test": {
+            "statistic": -19.189717245804523,
+            "p_value": 1.0,
+            "preferred_model": "Random_Effects"
+        }
+    },
+    "Low_Income": {
+        "Pooled_OLS": {
+            "params": {
+                "const": 58.788772612769336,
+                "Financial_Development": 0.7672754536029442,
+                "GDP_per_Capita": 0.0036103477829149996,
+                "Trade_Openness": -0.24469231382605988,
+                "FDI": 1.3263302967681116,
+                "Urbanization": -0.05436594294167094,
+                "Inflation": 0.26242711636050553,
+                "Energy_Intensity": 4.045832337920581,
+                "CO2_Emissions": -70.98910917130797
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 2.3972601681521155e-11,
+                "GDP_per_Capita": 0.27750714382141206,
+                "Trade_Openness": 4.69939365121963e-05,
+                "FDI": 2.279726360288059e-05,
+                "Urbanization": 0.34583413801108587,
+                "Inflation": 0.0011173393133498966,
+                "Energy_Intensity": 0.0,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.8315240316384962
+        },
+        "Fixed_Effects": {
+            "params": {
+                "const": 91.81523138581137,
+                "Financial_Development": -0.33310076223863727,
+                "GDP_per_Capita": -0.014058853666675083,
+                "Trade_Openness": 0.283160897392043,
+                "FDI": 0.40669720999468323,
+                "Urbanization": -0.6266867240601673,
+                "Inflation": -0.10201388214486755,
+                "Energy_Intensity": -0.13078740855374466,
+                "CO2_Emissions": -6.59408298491018
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.00012085779386206141,
+                "GDP_per_Capita": 7.441416194353678e-08,
+                "Trade_Openness": 6.392664175791651e-13,
+                "FDI": 0.0079075842619305,
+                "Urbanization": 4.440892098500626e-16,
+                "Inflation": 0.00528333718536933,
+                "Energy_Intensity": 0.5852160419552679,
+                "CO2_Emissions": 0.01785755291271318
+            },
+            "rsquared": 0.60581646291753
+        },
+        "Random_Effects": {
+            "params": {
+                "const": 88.48159066510921,
+                "Financial_Development": -0.29160724352779377,
+                "GDP_per_Capita": -0.011866406252786434,
+                "Trade_Openness": 0.24856271522658985,
+                "FDI": 0.4222508523059411,
+                "Urbanization": -0.5771623305293376,
+                "Inflation": -0.10546020433279306,
+                "Energy_Intensity": 0.19360211698233928,
+                "CO2_Emissions": -9.18920860087063
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.0011819523861489323,
+                "GDP_per_Capita": 9.562146580099906e-06,
+                "Trade_Openness": 8.750833391246715e-10,
+                "FDI": 0.009130187833656267,
+                "Urbanization": 1.1102230246251565e-13,
+                "Inflation": 0.0064674986834611925,
+                "Energy_Intensity": 0.4298308930494277,
+                "CO2_Emissions": 0.001707888836081306
+            },
+            "rsquared": 0.569995405094696
+        },
+        "Hausman_Test": {
+            "statistic": -71.74835058567338,
+            "p_value": 1.0,
+            "preferred_model": "Random_Effects"
+        }
+    },
+    "Advanced_Economies": {
+        "Pooled_OLS": {
+            "params": {
+                "const": 23.182896903971653,
+                "Financial_Development": -0.019158965287837414,
+                "GDP_per_Capita": 0.0005349750539043539,
+                "Trade_Openness": 0.005238169516648204,
+                "FDI": -0.45619095180997815,
+                "Urbanization": -0.2935467191839119,
+                "Inflation": -0.5940009944191956,
+                "Energy_Intensity": 6.161701164571802,
+                "CO2_Emissions": -2.4506730244565693
+            },
+            "pvalues": {
+                "const": 3.3306690738754696e-15,
+                "Financial_Development": 0.044944453683815055,
+                "GDP_per_Capita": 0.0,
+                "Trade_Openness": 0.4532675793409784,
+                "FDI": 1.3735679260662437e-12,
+                "Urbanization": 1.0103029524088925e-13,
+                "Inflation": 0.04505372546960129,
+                "Energy_Intensity": 0.0,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.6181483330280939
+        },
+        "Fixed_Effects": {
+            "params": {
+                "const": 6.912283692877736,
+                "Financial_Development": 0.007514360279834638,
+                "GDP_per_Capita": 7.558598059920538e-05,
+                "Trade_Openness": 0.026204087111174383,
+                "FDI": -0.07334082754001923,
+                "Urbanization": 0.24481453060143354,
+                "Inflation": -0.19831813277849838,
+                "Energy_Intensity": -1.6983993972801485,
+                "CO2_Emissions": -0.7966155047658723
+            },
+            "pvalues": {
+                "const": 0.22477990453308605,
+                "Financial_Development": 0.19084850079409277,
+                "GDP_per_Capita": 0.0018158649636244029,
+                "Trade_Openness": 0.0004297093981757705,
+                "FDI": 0.0008148172907120887,
+                "Urbanization": 0.00019373004062361865,
+                "Inflation": 0.017224403241784314,
+                "Energy_Intensity": 1.8682833058392134e-12,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.5882783121565334
+        },
+        "Random_Effects": {
+            "params": {
+                "const": 11.997707039938081,
+                "Financial_Development": 0.006050659824282993,
+                "GDP_per_Capita": 0.00010207791673452836,
+                "Trade_Openness": 0.02196098681323405,
+                "FDI": -0.0931992227577306,
+                "Urbanization": 0.16920015676782726,
+                "Inflation": -0.2359686966969783,
+                "Energy_Intensity": -1.399501754497551,
+                "CO2_Emissions": -0.8533203368289733
+            },
+            "pvalues": {
+                "const": 0.038123566442800794,
+                "Financial_Development": 0.3112604054151309,
+                "GDP_per_Capita": 3.659700039770897e-05,
+                "Trade_Openness": 0.003367172968706811,
+                "FDI": 4.223172394302033e-05,
+                "Urbanization": 0.0075616451569398,
+                "Inflation": 0.006744000708503339,
+                "Energy_Intensity": 1.1326547477708004e-08,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.5452180331547061
+        },
+        "Hausman_Test": {
+            "statistic": -128.8333981267861,
+            "p_value": 1.0,
+            "preferred_model": "Random_Effects"
+        }
+    },
+    "Developing_Economies": {
+        "Pooled_OLS": {
+            "params": {
+                "const": 69.733692483417,
+                "Financial_Development": -0.19546809662022022,
+                "GDP_per_Capita": 0.0007680080616518499,
+                "Trade_Openness": -0.1760828750206012,
+                "FDI": 0.16843319351266095,
+                "Urbanization": -0.437893905750339,
+                "Inflation": -0.1554808468464549,
+                "Energy_Intensity": 2.5384619847258763,
+                "CO2_Emissions": -2.04073153291704
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 0.0,
+                "GDP_per_Capita": 4.440892098500626e-16,
+                "Trade_Openness": 0.0,
+                "FDI": 0.12317182258987391,
+                "Urbanization": 0.0,
+                "Inflation": 8.321058497018363e-05,
+                "Energy_Intensity": 0.0,
+                "CO2_Emissions": 0.0
+            },
+            "rsquared": 0.5397254063909518
+        },
+        "Fixed_Effects": {
+            "params": {
+                "const": 66.37088238270425,
+                "Financial_Development": -0.08435752692794211,
+                "GDP_per_Capita": 0.0002669805190223986,
+                "Trade_Openness": -0.009064283677006348,
+                "FDI": -0.04416387428097518,
+                "Urbanization": -0.5373072911138428,
+                "Inflation": -0.019986823315082405,
+                "Energy_Intensity": 0.3211513323731571,
+                "CO2_Emissions": -0.31328985004166837
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 4.3298697960381105e-14,
+                "GDP_per_Capita": 0.0001023956928392078,
+                "Trade_Openness": 0.16030305355033359,
+                "FDI": 0.1649695604490673,
+                "Urbanization": 0.0,
+                "Inflation": 0.13279211314908457,
+                "Energy_Intensity": 4.4122634657028925e-08,
+                "CO2_Emissions": 7.76636532862085e-11
+            },
+            "rsquared": 0.28347334515621603
+        },
+        "Random_Effects": {
+            "params": {
+                "const": 67.32789660873961,
+                "Financial_Development": -0.08728291023840563,
+                "GDP_per_Capita": 0.0001981189766500981,
+                "Trade_Openness": -0.01270741191722069,
+                "FDI": -0.04081865824308263,
+                "Urbanization": -0.5375259484079227,
+                "Inflation": -0.023062790068731367,
+                "Energy_Intensity": 0.32379471197265963,
+                "CO2_Emissions": -0.3500930471352253
+            },
+            "pvalues": {
+                "const": 0.0,
+                "Financial_Development": 3.774758283725532e-15,
+                "GDP_per_Capita": 0.0028020732432232354,
+                "Trade_Openness": 0.04909391092444304,
+                "FDI": 0.20247629632689734,
+                "Urbanization": 0.0,
+                "Inflation": 0.08412314822569567,
+                "Energy_Intensity": 3.6547392445740456e-08,
+                "CO2_Emissions": 3.097522238704187e-13
+            },
+            "rsquared": 0.2893362537687971
+        },
+        "Hausman_Test": {
+            "statistic": -120.4234044241546,
+            "p_value": 1.0,
+            "preferred_model": "Random_Effects"
+        }
+    }
+}

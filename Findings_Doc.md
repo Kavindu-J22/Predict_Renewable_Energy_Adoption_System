@@ -10,9 +10,10 @@ This report details the findings, statistical insights, and predictive model val
 * **Objective**: Predict renewable energy adoption (% of total final energy consumption) using key economic drivers and control variables.
 * **Key Findings**:
   * Economic growth (GDP per Capita) and global market integration (Trade Openness) are strong drivers of renewable energy adoption.
-  * Carbon footprint (CO2 Emissions per capita), urbanization rates, and foreign direct investment (FDI) inflows show negative correlations with the share of renewable energy.
+  * Carbon footprint (CO2 Emissions per capita), urbanization rates, and foreign direct investment (FDI) inflows show negative correlations with the share of renewable energy at a global level.
   * **Machine Learning models (Track B) significantly outperform Econometric models (Track A)** in prediction accuracy on the test set.
   * **Random Forest** achieved the highest test performance ($R^2 = 0.8468$), followed closely by **XGBoost** ($R^2 = 0.8222$), while the best econometric model (Random Effects) achieved an $R^2$ of only $0.2737$.
+  * **Robustness & Sub-Sample Analysis**: Running the panel regressions across different income groups and development stages reveals significant **heterogeneity and sign reversals** in key coefficients, validating structural economic theories like the Environmental Kuznets Curve (EKC).
 
 ---
 
@@ -79,14 +80,55 @@ Analyzing the errors (Actual - Predicted) on the test set (2016–2021) reveals 
 
 ---
 
-## 5. Policy Implications & Strategic Recommendations
+## 5. Robustness Checks & Sub-Sample Analysis
 
-Based on the statistical significance of our model parameters, we propose the following policy actions:
+To test for structural parameter stability and explore heterogeneous economic effects, we partitioned the 165-country dataset into sub-samples based on:
+1. **World Bank Income Classifications**: High Income (HIC), Upper-Middle Income (UMC), Lower-Middle Income (LMC), and Low Income (LIC).
+2. **Development Stage**: Advanced Economies (IMF list) and Developing Economies (all others).
 
-1. **Redirect Financial Development**: Since `Financial_Development` carries a negative coefficient, governments should introduce green finance taxonomies and interest subsidies to redirect private banking credit away from fossil projects and toward renewable installations.
-2. **Leverage Trade Agreements**: The positive influence of `Trade_Openness` shows that trade integration facilitates the adoption of renewables. Lowering tariffs on environmental goods (like solar panels, wind turbine components, and smart grid systems) will accelerate adoption.
-3. **Regulate Foreign Direct Investments**: Policy frameworks must ensure that `FDI` inflows are accompanied by environmental compliance mandates. Inward investment should prioritize green technology transfers rather than expanding carbon-heavy extractives.
-4. **Urban Energy Transition Planning**: With `Urbanization` showing a strong negative correlation with the renewable share, metropolitan areas require dedicated municipal renewable programs (e.g., rooftop solar mandates, municipal green bonds) to offset their heavy fossil-fuel reliance.
+### Random Effects Coefficients across Sub-Samples
+*Asterisks denote significance: \*p<0.1, \*\*p<0.05, \*\*\*p<0.01. Values in parentheses represent p-values.*
+
+| Variable | Global (3630 obs) | High Income (1254 obs) | Upper-Middle (924 obs) | Lower-Middle (968 obs) | Low Income (330 obs) | Advanced (770 obs) | Developing (2860 obs) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GDP per Capita** | 0.00034*** (0.000) | 0.00016*** (0.000) | -0.00060*** (0.004) | -0.00241*** (0.000) | -0.01187*** (0.000) | 0.00010*** (0.000) | 0.00020*** (0.003) |
+| **Financial Dev.** | -0.04365*** (0.000) | 0.00033 (0.954) | -0.06433*** (0.002) | -0.03492* (0.052) | -0.29161*** (0.001) | 0.00605 (0.311) | -0.08728*** (0.000) |
+| **Trade Openness** | 0.01383*** (0.009) | 0.05960*** (0.000) | -0.04697*** (0.000) | -0.01230 (0.161) | 0.24856*** (0.000) | 0.02196*** (0.003) | -0.01271** (0.049) |
+| **FDI Inflows** | -0.16045*** (0.000) | -0.13563*** (0.000) | 0.07278 (0.233) | -0.01851 (0.739) | 0.42225*** (0.009) | -0.09320*** (0.000) | -0.04082 (0.202) |
+| **Urbanization** | -0.53228*** (0.000) | 0.32062*** (0.000) | -0.33800*** (0.000) | -0.50810*** (0.000) | -0.57716*** (0.000) | 0.16920*** (0.008) | -0.53753*** (0.000) |
+| **Inflation** | -0.01605 (0.215) | -0.05229 (0.103) | -0.09192*** (0.000) | 0.16520*** (0.000) | -0.10546*** (0.006) | -0.23597*** (0.007) | -0.02306* (0.084) |
+| **Energy Intensity** | 0.30890*** (0.000) | -0.63362*** (0.000) | -0.15438 (0.251) | 0.30663*** (0.005) | 0.19360 (0.430) | -1.39950*** (0.000) | 0.32379*** (0.000) |
+| **CO2 Emissions** | -0.53054*** (0.000) | -0.15858*** (0.000) | 0.14403 (0.358) | -5.99724*** (0.000) | -9.18921*** (0.002) | -0.85332*** (0.000) | -0.35009*** (0.000) |
+
+### Analysis of Key Sign Reversals and Structural Shifts
+
+1. **GDP per Capita (Environmental Kuznets Curve Validated)**:
+   * **High Income & Advanced**: Positive and significant (coef = $0.00016^{***}$ and $0.00010^{***}$). Wealthier countries have crossed the industrialization threshold and actively deploy capital to transition to renewables.
+   * **Upper-Middle, Lower-Middle, & Low Income**: Negative and highly significant (coef = $-0.00060^{***}$ to $-0.01187^{***}$). As developing countries grow, their overall energy consumption rises rapidly. Because they scale up fossil-based grids (coal, gas, oil) faster than renewables to meet baseline electricity needs, the *percentage share* of renewables actually declines. This represents the upward-sloping, carbon-heavy phase of the classical Environmental Kuznets Curve.
+2. **Financial Development (Green vs. Brown Credit)**:
+   * **High Income & Advanced**: Insignificant (coef = $0.00033$ and $0.00605$).
+   * **Developing & Low Income**: Strongly negative and highly significant (coef = $-0.08728^{***}$ in developing, and $-0.29161^{***}$ in Low Income). In developing markets, banking sectors and private credit institutions predominantly finance traditional industrial projects, mining, and fossil fuel power plants, actively crowding out renewable investments.
+3. **Urbanization (Rural Biomass vs. Modern Cities)**:
+   * **High Income & Advanced**: Positive and significant (coef = $0.32062^{***}$ and $0.16920^{***}$). High-income cities are hubs of innovation, service sectors, and municipal green initiatives (e.g., smart grids, rooftop solar mandates).
+   * **Developing & Low Income**: Strongly negative and highly significant (coef = $-0.53753^{***}$ and $-0.57716^{***}$). In developing countries, rural populations heavily consume traditional biomass (firewood, agricultural waste, which count as renewable). Urbanization moves these populations into cities where they switch to grid electricity (heavily fossil-reliant) and fossil fuels for transportation and cooking, driving down the renewable share.
+4. **FDI Inflows (Resource Extraction vs. Technology Transfer)**:
+   * **High Income & Advanced**: Negative and significant (coef = $-0.13563^{***}$).
+   * **Low Income**: Strongly positive and significant (coef = $0.42225^{***}$). In poorest nations, FDI acts as a direct channel for green technology transfer. Foreign aid projects and multinational climate funds introduce utility-scale solar, wind, and hydro projects, boosting renewable shares.
+5. **Trade Openness (Technology Import vs. Carbon Leakage)**:
+   * **High Income & Advanced**: Positive and significant (coef = $0.05960^{***}$).
+   * **Upper-Middle & Developing**: Negative and significant (coef = $-0.04697^{***}$ and $-0.01271^{**}$). Developing nations often engage in export-oriented manufacturing which is energy-intensive and heavily fossil-dependent.
+   * **Low Income**: Positive and significant (coef = $0.24856^{***}$). Opens access to importing solar components and clean energy equipment.
+
+---
+
+## 6. Policy Implications & Strategic Recommendations
+
+Based on the global and sub-sample findings, we propose the following targeted policy actions:
+
+1. **Developing Nations: Restructure Credit Incentives**: Since financial development has a strong negative coefficient in developing nations (up to $-0.29$ in LICs), governments must establish green lending quotas for commercial banks and subsidize interest rates for renewable projects.
+2. **Low Income Nations: Optimize FDI for Green Energy**: In low-income countries, where FDI has a highly positive effect ($+0.42$), policies should streamline licensing and offer tax exemptions for foreign direct investment in solar, wind, and off-grid mini-grids.
+3. **Upper-Middle & Lower-Middle Income Nations: Enforce Clean Urban Grids**: Because urbanization currently depresses renewable shares in developing cities (approx. $-0.50$), municipal planning must integrate clean energy mandates for new commercial real estate and support localized urban microgrids.
+4. **Global: Leverage Trade for Green Transfers**: Given the positive impact of trade openness in advanced and low-income groups, countries should eliminate import tariffs on clean energy components (photovoltaic cells, wind turbines, batteries) to accelerate technology diffusion.
 
 ---
 *End of Findings & Validation Report*

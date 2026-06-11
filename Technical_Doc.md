@@ -7,7 +7,7 @@ This document provides a comprehensive technical overview of the **Predict Renew
 
 ## 1. System Architecture
 
-The system is designed as a modular, dual-track data science pipeline. It ingests historical macroeconomic panel data, cleans and processes it, runs econometric and machine learning models in parallel, and visualizes the results on an interactive dashboard.
+The system is designed as a modular, dual-track data science pipeline. It ingests historical macroeconomic panel data, cleans and processes it, runs econometric and machine learning models in parallel, and visualizes the results on an interactive dashboard. In addition, it supports a robustness track for sub-sample analysis.
 
 ### Architectural Diagram
 
@@ -59,14 +59,23 @@ graph TD
         H4 & H5 & H6 & H7 --> K3[models/*.pkl Serialized Models]
     end
 
+    %% Robustness Checks
+    subgraph Robustness [Robustness Sub-Sample Track]
+        F1 --> R1[World Bank Country Classifications]
+        R1 --> R2[advanced_countries List]
+        R2 --> R3[Segmented Panel Regressions]
+        R3 --> R4[robustness_results.json]
+    end
+
     %% Streamlit UI
     subgraph Visualization [Interactive UI Dashboard]
-        K1 & K2 --> L[Streamlit Engine app.py]
+        K1 & K2 & R4 --> L[Streamlit Engine app.py]
         F1 & F3 --> L
         K3 --> L
         L --> M1[Tab 1: Global Insights Map & Metrics]
         L --> M2[Tab 2: Country-Specific Historical & Forecast Trends]
         L --> M3[Tab 3: Model Performance Benchmarks & Residual Boxplot]
+        L --> M4[Tab 4: Robustness Checks & Sub-Sample Coefficients Chart]
     end
 ```
 
@@ -81,7 +90,10 @@ graph TD
 5. **Dual-Track Modeling**:
    - **Track A (Econometrics)**: Runs Pooled OLS, Fixed Effects, and Random Effects. It computes the **Hausman Test** to statistically identify the optimal specification. Predictions and fit statistics are written to `econometric_results.json`.
    - **Track B (Machine Learning)**: Trains four models (Linear Regression, Ridge, Random Forest, XGBoost) on pre-2016 data and tests them on 2016–2021 data. Metrics and forecast arrays are stored in `ml_results.json` and joblib files.
-6. **Dashboard Interaction**: The user launches the Streamlit UI, exploring global averages, filtering individual country histories, comparing predicted paths, or triggering manual preprocessing/retraining from the sidebar.
+6. **Robustness Track**:
+   - Queries the World Bank API for each of the 165 country codes to classify countries by income level (HIC, UMC, LMC, LIC) and development status (Advanced vs. Developing).
+   - Fits OLS, Fixed Effects, and Random Effects regressions on each subset to observe coefficient stability. Results are written to `robustness_results.json`.
+7. **Dashboard Interaction**: The user launches the Streamlit UI, exploring global averages, filtering individual country histories, comparing predicted paths, or triggering manual preprocessing/retraining/robustness checks from the sidebar.
 
 ---
 
@@ -110,11 +122,14 @@ Predict_Renewable_Energy_Adoption_System/
 │
 ├── preprocessing.py                          # Data cleaning & engineering pipeline
 ├── modeling.py                               # Model fitting, evaluation & exports
+├── robustness_analysis.py                    # Robustness and sub-sample panel regressions
 ├── app.py                                    # Streamlit dashboard UI
 ├── requirements.txt                          # Package dependencies
 ├── master_dataset_unscaled.csv               # Imputed panel dataset
 ├── master_dataset_scaled.csv                 # Standardized panel dataset
+├── country_metadata.json                     # Cached country income classifications
 ├── econometric_results.json                  # Track A panel model parameters & test performance
+├── robustness_results.json                   # Sub-sample regression coefficients & p-values
 └── ml_results.json                           # Track B machine learning predictions & metrics
 ```
 
@@ -126,12 +141,12 @@ Predict_Renewable_Energy_Adoption_System/
 This script is responsible for standardizing column headers, structural melting, missing value handling, outlier winsorization, and scaling.
 
 Key components:
-* **`process_wb_data` (Lines 17–40)**: Standardizes year columns (extracting integers from notations like `2000 [YR2000]`), handles missing notation (`..` replaced by `NaN`), melts from wide-panel to long-panel layout.
-* **Master Merge (Lines 42–85)**: Merges the 8 World Bank Excel tables with the CO2 emissions dataset.
-* **Complete Index Construction (Lines 87–98)**: Constructs a complete multi-index containing all possible country-year pairs between 2000 and 2021. This ensures that temporal gaps are formally filled with `NaN` before interpolation.
-* **Interpolation (Lines 102–109)**: Grouping by `Country Code`, it applies `interpolate(method='linear', limit_direction='both')` to reconstruct continuous country trajectories.
-* **Outlier Winsorization (Lines 114–120)**: Implements `scipy.stats.mstats.winsorize` on Inflation and FDI columns to clamp extreme outliers.
-* **Standardization (Lines 127–142)**: Standardizes independent features using `StandardScaler` to ensure scale invariance for regularized regression (Ridge), tree models, and gradient boosters.
+* **`process_wb_data`**: Standardizes year columns, handles missing notation (`..` replaced by `NaN`), melts from wide-panel to long-panel layout.
+* **Master Merge**: Merges the 8 World Bank Excel tables with the CO2 emissions dataset.
+* **Complete Index Construction**: Constructs a complete multi-index containing all possible country-year pairs between 2000 and 2021.
+* **Interpolation**: Grouping by `Country Code`, it applies `interpolate(method='linear', limit_direction='both')` to reconstruct continuous country trajectories.
+* **Outlier Winsorization**: Implements `scipy.stats.mstats.winsorize` on Inflation and FDI columns to clamp extreme outliers.
+* **Standardization**: Standardizes independent features using `StandardScaler`.
 
 ---
 
@@ -139,42 +154,36 @@ Key components:
 This script fits the regressions, evaluates predictive parameters, runs diagnostic checks, and runs machine learning algorithms.
 
 Key components:
-* **`hausman_test` (Lines 20–41)**: Computes the Hausman test statistic using the parameter vectors and covariance matrices from FE and RE models:
-  $$\chi^2 = (b_{FE} - b_{RE})' [\text{Cov}(b_{FE}) - \text{Cov}(b_{RE})]^{-1} (b_{FE} - b_{RE})$$
-  It handles matrix inversion failure gracefully and outputs the $\chi^2$ statistic and asymptotic p-value.
-* **`run_econometric_models` (Lines 50–134)**:
-  * Restructures the unscaled dataset into a multi-indexed panel dataframe.
-  * Estimates Pooled OLS, Fixed Effects, and Random Effects using the `linearmodels` library.
-  * Conducts the Hausman Test to pick the optimal model.
-  * Evaluates the chosen specification against the 2016–2021 test actuals, exporting metrics and predictions to `econometric_results.json`.
-* **`run_ml_models` (Lines 135–189)**:
-  * Partitions the standardized dataset temporally: Train (2000–2015) and Test (2016–2021).
-  * Fits four algorithms (Linear Regression, Ridge, Random Forest, XGBoost).
-  * Calculates train and test scores (RMSE, MAE, R²) and dumps model binaries to `models/` using `joblib`.
-  * Exports all machine learning prediction arrays to `ml_results.json`.
+* **`hausman_test`**: Computes the Hausman test statistic using the parameter vectors and covariance matrices from FE and RE models.
+* **`run_econometric_models`**: Establishes OLS, Fixed Effects, and Random Effects regressions on unscaled data, performs the Hausman test, and exports test results.
+* **`run_ml_models`**: Fits Linear Regression, Ridge, Random Forest, and XGBoost on scaled data, saves model pickles, and exports predictions.
 
 ---
 
-### C. UI Dashboard: [app.py](file:///d:/High%20Score%20Projects%20%28Sahan%29/K134/Predict_Renewable_Energy_Adoption_System/app.py)
+### C. Robustness Checks: [robustness_analysis.py](file:///d:/High%20Score%20Projects%20%28Sahan%29/K134/Predict_Renewable_Energy_Adoption_System/robustness_analysis.py)
+This script performs sub-sample analysis on country segments.
+
+Key components:
+* **`get_country_metadata`**: Queries the World Bank API (`http://api.worldbank.org/v2/country/{code}?format=json`) to fetch income classifications. Caches results to `country_metadata.json`.
+* **Sub-sample partitioning**: Splits the dataset into High-Income, Upper-Middle, Lower-Middle, Low-Income, Advanced, and Developing groups.
+* **Segmented regressions**: Fits OLS, Fixed Effects, and Random Effects for each sub-sample, writing details to `robustness_results.json` and printing coefficient summary tables.
+
+---
+
+### D. UI Dashboard: [app.py](file:///d:/High%20Score%20Projects%20%28Sahan%29/K134/Predict_Renewable_Energy_Adoption_System/app.py)
 This file renders the graphical user interface.
 
 Key features:
-* **Sidebar Controls (Lines 56–74)**:
+* **Sidebar Controls**:
   * File uploader for data updates.
-  * Trigger buttons to programmatically run `preprocessing.py` and `modeling.py` using Python subprocesses.
-* **Tab 1: Global Insights (Lines 82–155)**:
-  * KPI cards summarizing global adoption averages, the highest performing country, and the lowest performing country.
-  * Plotly line trend showing the average world transition (2000-2021).
-  * Interactive Plotly choropleth map showing adoption percentages worldwide.
-  * Horizontal bar charts comparing the top 10 and bottom 10 countries.
-  * Heatmap representing the Pearson correlation matrix between variables.
-* **Tab 2: Country-Specific Analysis (Lines 157–230)**:
-  * Interactive selectbox to pick a country code or "World" aggregate.
-  * Formatted dataframe showing historical features.
-  * Line chart plotting actual adoption and overlaying forecasted paths of all machine learning models. Splines are separated into Training and Testing phases by a vertical boundary.
-* **Tab 3: Model Performance (Lines 232–299)**:
-  * Formatted comparison table matching Track A and Track B models on RMSE, MAE, and R², with conditional green-color highlights for top scores.
-  * Box plot showing the distribution of residuals (errors) for all models to evaluate directional bias.
+  * Trigger buttons to programmatically run `preprocessing.py`, `modeling.py`, and `robustness_analysis.py` using Python subprocesses.
+* **Tab 1: Global Insights**: Metric cards, average global transition line chart, interactive choropleth map, top/bottom 10 bars, and a Pearson correlation matrix heatmap.
+* **Tab 2: Country-Specific Analysis**: Country selector (including a aggregated "World" option), historical data tables, and timeline charts overlaying historical actuals and 2016-2021 model forecasts.
+* **Tab 3: Model Performance**: Unified benchmark tables and residual boxplots.
+* **Tab 4: Robustness & Sub-Samples**:
+  * Interactive coefficient table for OLS, Fixed Effects, or Random Effects across all 7 sub-samples.
+  * Grouped bar chart comparing coefficients across segments. Bars corresponding to statistically insignificant coefficients ($p \ge 0.05$) are automatically faded (opacity=0.35) for quick visual scanning.
+  * Dynamic economic explanations of sign reversals (e.g., Environmental Kuznets Curve).
 
 ---
 
@@ -196,12 +205,18 @@ python preprocessing.py
 ```
 
 ### Step 3: Run Modeling and Serialization
-Train the regressions and machine learning models, creating the model pickle files:
+Train the regressions and machine learning models:
 ```powershell
 python modeling.py
 ```
 
-### Step 4: Start the Streamlit Dashboard
+### Step 4: Run Robustness Analysis
+Fetch World Bank classifications and run sub-sample panel regressions:
+```powershell
+python robustness_analysis.py
+```
+
+### Step 5: Start the Streamlit Dashboard
 Launch the web interface locally:
 ```powershell
 streamlit run app.py

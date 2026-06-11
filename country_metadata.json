@@ -1,0 +1,827 @@
+{
+    "ABW": {
+        "name": "Aruba",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "AFG": {
+        "name": "Afghanistan",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "AGO": {
+        "name": "Angola",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "ALB": {
+        "name": "Albania",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "ARE": {
+        "name": "United Arab Emirates",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "ARG": {
+        "name": "Argentina",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "ARM": {
+        "name": "Armenia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "ATG": {
+        "name": "Antigua and Barbuda",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "AUS": {
+        "name": "Australia",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "AUT": {
+        "name": "Austria",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "AZE": {
+        "name": "Azerbaijan",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "BEL": {
+        "name": "Belgium",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "BEN": {
+        "name": "Benin",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "BFA": {
+        "name": "Burkina Faso",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "BGD": {
+        "name": "Bangladesh",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "BGR": {
+        "name": "Bulgaria",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "BHR": {
+        "name": "Bahrain",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "BHS": {
+        "name": "Bahamas, The",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "BIH": {
+        "name": "Bosnia and Herzegovina",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "BLR": {
+        "name": "Belarus",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "BLZ": {
+        "name": "Belize",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "BOL": {
+        "name": "Bolivia",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "BRA": {
+        "name": "Brazil",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "BRN": {
+        "name": "Brunei Darussalam",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "BTN": {
+        "name": "Bhutan",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "BWA": {
+        "name": "Botswana",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "CAF": {
+        "name": "Central African Republic",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "CAN": {
+        "name": "Canada",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "CHE": {
+        "name": "Switzerland",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "CHL": {
+        "name": "Chile",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "CHN": {
+        "name": "China",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "CIV": {
+        "name": "Cote d'Ivoire",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "CMR": {
+        "name": "Cameroon",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "COD": {
+        "name": "COD",
+        "income_id": "NA",
+        "income_name": "NA"
+    },
+    "COG": {
+        "name": "Congo, Rep.",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "COL": {
+        "name": "Colombia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "COM": {
+        "name": "Comoros",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "CPV": {
+        "name": "Cabo Verde",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "CRI": {
+        "name": "CRI",
+        "income_id": "NA",
+        "income_name": "NA"
+    },
+    "CYP": {
+        "name": "Cyprus",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "CZE": {
+        "name": "Czechia",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "DEU": {
+        "name": "Germany",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "DJI": {
+        "name": "Djibouti",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "DNK": {
+        "name": "Denmark",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "DOM": {
+        "name": "Dominican Republic",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "DZA": {
+        "name": "Algeria",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "ECU": {
+        "name": "Ecuador",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "EGY": {
+        "name": "Egypt, Arab Rep.",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "ESP": {
+        "name": "Spain",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "EST": {
+        "name": "Estonia",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "ETH": {
+        "name": "Ethiopia",
+        "income_id": "INX",
+        "income_name": "Not classified"
+    },
+    "FIN": {
+        "name": "Finland",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "FRA": {
+        "name": "France",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "GAB": {
+        "name": "Gabon",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "GBR": {
+        "name": "United Kingdom",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "GEO": {
+        "name": "Georgia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "GHA": {
+        "name": "Ghana",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "GIN": {
+        "name": "Guinea",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "GMB": {
+        "name": "Gambia, The",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "GNB": {
+        "name": "Guinea-Bissau",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "GNQ": {
+        "name": "Equatorial Guinea",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "GRC": {
+        "name": "Greece",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "GTM": {
+        "name": "Guatemala",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "GUY": {
+        "name": "Guyana",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "HKG": {
+        "name": "Hong Kong SAR, China",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "HND": {
+        "name": "Honduras",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "HRV": {
+        "name": "Croatia",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "HTI": {
+        "name": "Haiti",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "HUN": {
+        "name": "Hungary",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "IDN": {
+        "name": "Indonesia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "IND": {
+        "name": "India",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "IRL": {
+        "name": "Ireland",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "IRN": {
+        "name": "Iran, Islamic Rep.",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "IRQ": {
+        "name": "Iraq",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "ISL": {
+        "name": "Iceland",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "ISR": {
+        "name": "Israel",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "ITA": {
+        "name": "Italy",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "JOR": {
+        "name": "Jordan",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "JPN": {
+        "name": "Japan",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "KAZ": {
+        "name": "Kazakhstan",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "KEN": {
+        "name": "Kenya",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "KGZ": {
+        "name": "Kyrgyz Republic",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "KHM": {
+        "name": "Cambodia",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "KOR": {
+        "name": "Korea, Rep.",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "KWT": {
+        "name": "Kuwait",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "LAO": {
+        "name": "Lao PDR",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "LBN": {
+        "name": "Lebanon",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "LBY": {
+        "name": "Libya",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "LKA": {
+        "name": "Sri Lanka",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "LSO": {
+        "name": "Lesotho",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "LTU": {
+        "name": "Lithuania",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "LUX": {
+        "name": "Luxembourg",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "LVA": {
+        "name": "Latvia",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "MAC": {
+        "name": "Macao SAR, China",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "MAR": {
+        "name": "Morocco",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "MDA": {
+        "name": "Moldova",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "MDG": {
+        "name": "Madagascar",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "MDV": {
+        "name": "Maldives",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "MEX": {
+        "name": "Mexico",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "MKD": {
+        "name": "North Macedonia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "MLI": {
+        "name": "MLI",
+        "income_id": "NA",
+        "income_name": "NA"
+    },
+    "MLT": {
+        "name": "Malta",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "MNE": {
+        "name": "Montenegro",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "MNG": {
+        "name": "Mongolia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "MOZ": {
+        "name": "MOZ",
+        "income_id": "NA",
+        "income_name": "NA"
+    },
+    "MRT": {
+        "name": "Mauritania",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "MUS": {
+        "name": "Mauritius",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "MWI": {
+        "name": "Malawi",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "MYS": {
+        "name": "Malaysia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "NAM": {
+        "name": "NAM",
+        "income_id": "NA",
+        "income_name": "NA"
+    },
+    "NER": {
+        "name": "Niger",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "NIC": {
+        "name": "Nicaragua",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "NLD": {
+        "name": "Netherlands",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "NOR": {
+        "name": "Norway",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "NPL": {
+        "name": "Nepal",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "NZL": {
+        "name": "New Zealand",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "OMN": {
+        "name": "Oman",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "PAK": {
+        "name": "Pakistan",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "PAN": {
+        "name": "Panama",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "PER": {
+        "name": "Peru",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "PHL": {
+        "name": "Philippines",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "PNG": {
+        "name": "Papua New Guinea",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "POL": {
+        "name": "Poland",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "PRT": {
+        "name": "Portugal",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "PRY": {
+        "name": "Paraguay",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "PSE": {
+        "name": "West Bank and Gaza",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "QAT": {
+        "name": "Qatar",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "ROU": {
+        "name": "Romania",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "RUS": {
+        "name": "Russian Federation",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "RWA": {
+        "name": "Rwanda",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "SAU": {
+        "name": "Saudi Arabia",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "SDN": {
+        "name": "Sudan",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "SEN": {
+        "name": "Senegal",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "SGP": {
+        "name": "Singapore",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "SLB": {
+        "name": "Solomon Islands",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "SLE": {
+        "name": "Sierra Leone",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "SLV": {
+        "name": "El Salvador",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "SRB": {
+        "name": "Serbia",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "SVK": {
+        "name": "Slovak Republic",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "SVN": {
+        "name": "Slovenia",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "SWE": {
+        "name": "Sweden",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "SWZ": {
+        "name": "Eswatini",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "SYC": {
+        "name": "Seychelles",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "TCD": {
+        "name": "Chad",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "TGO": {
+        "name": "Togo",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "THA": {
+        "name": "Thailand",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "TJK": {
+        "name": "Tajikistan",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "TLS": {
+        "name": "Timor-Leste",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "TON": {
+        "name": "Tonga",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "TUN": {
+        "name": "Tunisia",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "TUR": {
+        "name": "Turkiye",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "TZA": {
+        "name": "Tanzania",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "UGA": {
+        "name": "Uganda",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "UKR": {
+        "name": "Ukraine",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "URY": {
+        "name": "Uruguay",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "USA": {
+        "name": "United States",
+        "income_id": "HIC",
+        "income_name": "High income"
+    },
+    "UZB": {
+        "name": "Uzbekistan",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "VEN": {
+        "name": "Venezuela, RB",
+        "income_id": "INX",
+        "income_name": "Not classified"
+    },
+    "VNM": {
+        "name": "Viet Nam",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "VUT": {
+        "name": "Vanuatu",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "WSM": {
+        "name": "Samoa",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "YEM": {
+        "name": "Yemen, Rep.",
+        "income_id": "LIC",
+        "income_name": "Low income"
+    },
+    "ZAF": {
+        "name": "South Africa",
+        "income_id": "UMC",
+        "income_name": "Upper middle income"
+    },
+    "ZMB": {
+        "name": "Zambia",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    },
+    "ZWE": {
+        "name": "Zimbabwe",
+        "income_id": "LMC",
+        "income_name": "Lower middle income"
+    }
+}

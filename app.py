@@ -15,6 +15,7 @@ DATA_UNSCALED_PATH = os.path.join(BASE_DIR, "master_dataset_unscaled.csv")
 DATA_SCALED_PATH = os.path.join(BASE_DIR, "master_dataset_scaled.csv")
 ECO_RESULTS_PATH = os.path.join(BASE_DIR, "econometric_results.json")
 ML_RESULTS_PATH = os.path.join(BASE_DIR, "ml_results.json")
+ROBUST_RESULTS_PATH = os.path.join(BASE_DIR, "robustness_results.json")
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 
 @st.cache_data
@@ -52,6 +53,7 @@ df_unscaled = load_data(DATA_UNSCALED_PATH)
 df_scaled = load_data(DATA_SCALED_PATH)
 eco_results = load_json(ECO_RESULTS_PATH)
 ml_results = load_json(ML_RESULTS_PATH)
+robust_results = load_json(ROBUST_RESULTS_PATH)
 
 st.sidebar.title("⚙️ Control Panel")
 st.sidebar.subheader("Data Management")
@@ -63,11 +65,19 @@ st.sidebar.subheader("Pipeline Triggers")
 if st.sidebar.button("Run Data Preprocessing"):
     with st.spinner("Running preprocessing.py..."):
         run_script("preprocessing.py")
+        st.cache_data.clear()
         st.rerun()
 
 if st.sidebar.button("Retrain Models"):
     with st.spinner("Running modeling.py..."):
         run_script("modeling.py")
+        st.cache_data.clear()
+        st.rerun()
+
+if st.sidebar.button("Run Robustness Analysis"):
+    with st.spinner("Running robustness_analysis.py..."):
+        run_script("robustness_analysis.py")
+        st.cache_data.clear()
         st.rerun()
 
 st.sidebar.markdown("---")
@@ -76,7 +86,12 @@ st.sidebar.info("Developed for K134 - Predict Renewable Energy Adoption System")
 st.title("🌍 Renewable Energy Adoption Dashboard")
 st.markdown("Analyze historical trends, compare econometric and machine learning models, and forecast renewable energy adoption based on macroeconomic indicators.")
 
-tab1, tab2, tab3 = st.tabs(["🌎 Global Insights", "📍 Country-Specific Analysis", "📊 Model Performance"])
+tab1, tab2, tab3, tab4 = st.tabs([
+    "🌎 Global Insights", 
+    "📍 Country-Specific Analysis", 
+    "📊 Model Performance", 
+    "🔍 Robustness & Sub-Samples"
+])
 
 # ----------------------------------
 # TAB 1: GLOBAL INSIGHTS
@@ -296,3 +311,131 @@ with tab3:
             
     else:
         st.warning("Model results not found. Please run the modeling pipeline.")
+
+# ----------------------------------
+# TAB 4: ROBUSTNESS & SUB-SAMPLES
+# ----------------------------------
+with tab4:
+    st.header("🔍 Robustness Checks & Sub-Sample Panel Regressions")
+    st.markdown("""
+    This analysis segments the 165-country dataset into various sub-samples based on **World Bank Income Level** and 
+    **IMF Development Stage** to evaluate the stability of regression coefficients. 
+    It reveals how macroeconomic drivers change in direction and significance depending on a country's economic structure.
+    """)
+    
+    if robust_results:
+        subsamples = ['Global', 'High_Income', 'Upper_Middle_Income', 'Lower_Middle_Income', 'Low_Income', 'Advanced_Economies', 'Developing_Economies']
+        variables = ['GDP_per_Capita', 'Financial_Development', 'Trade_Openness', 'FDI', 'Urbanization', 'Inflation', 'Energy_Intensity', 'CO2_Emissions']
+        
+        # Select regression model
+        model_type = st.selectbox("Select Panel Model Type", ["Random_Effects", "Fixed_Effects", "Pooled_OLS"], key="robust_model_select")
+        
+        # Build comparative dataframe table
+        table_data = []
+        for var in variables:
+            row_dict = {"Independent Variable": var.replace("_", " ")}
+            for grp in subsamples:
+                grp_res = robust_results.get(grp, {}).get(model_type, {})
+                if grp_res and 'params' in grp_res and var in grp_res['params']:
+                    coef = grp_res['params'][var]
+                    pval = grp_res['pvalues'][var]
+                    stars = ""
+                    if pval < 0.01: stars = "***"
+                    elif pval < 0.05: stars = "**"
+                    elif pval < 0.1: stars = "*"
+                    row_dict[grp.replace("_", " ")] = f"{coef:.5f}{stars} ({pval:.3f})"
+                else:
+                    row_dict[grp.replace("_", " ")] = "N/A"
+            table_data.append(row_dict)
+            
+        df_table = pd.DataFrame(table_data)
+        
+        st.subheader(f"Sub-Sample Coefficients Table ({model_type.replace('_', ' ')})")
+        st.dataframe(df_table, use_container_width=True)
+        st.markdown("*Note: Asterisks denote statistical significance: \*p<0.1, \*\*p<0.05, \*\*\*p<0.01. Parentheses contain p-values.*")
+        
+        st.markdown("---")
+        
+        # Visualizer Chart
+        st.subheader("📊 Visual Coefficient comparison across Groups")
+        selected_var = st.selectbox("Select Macroeconomic Variable to Compare", variables, format_func=lambda x: x.replace("_", " "))
+        
+        bar_data = []
+        for grp in subsamples:
+            grp_res = robust_results.get(grp, {}).get(model_type, {})
+            if grp_res and 'params' in grp_res and selected_var in grp_res['params']:
+                coef = grp_res['params'][selected_var]
+                pval = grp_res['pvalues'][selected_var]
+                significant = pval < 0.05
+                bar_data.append({
+                    "Sub-Sample Group": grp.replace("_", " "),
+                    "Coefficient": coef,
+                    "p-value": pval,
+                    "Significance": "Significant (p < 0.05)" if significant else "Insignificant (p >= 0.05)",
+                    "Sign": "Positive" if coef > 0 else "Negative"
+                })
+        
+        df_bar = pd.DataFrame(bar_data)
+        if not df_bar.empty:
+            # Color map and transparency representing significance
+            opacities = df_bar["p-value"].apply(lambda p: 1.0 if p < 0.05 else 0.35).tolist()
+            
+            fig_bar = px.bar(
+                df_bar,
+                x="Sub-Sample Group",
+                y="Coefficient",
+                color="Sign",
+                color_discrete_map={"Positive": "#2ca02c", "Negative": "#d62728"},
+                hover_data=["p-value", "Significance"],
+                title=f"Coefficients of '{selected_var.replace('_', ' ')}' across Country Segments"
+            )
+            fig_bar.add_hline(y=0, line_dash="dash", line_color="black")
+            
+            # Update trace opacities manually since Plotly doesn't easily map alpha to a column in px.bar
+            for idx, trace in enumerate(fig_bar.data):
+                # Match rows belonging to this color category
+                sign_val = trace.name
+                subset_indices = df_bar[df_bar["Sign"] == sign_val].index
+                # Generate matching opacity list for the subset
+                trace.marker.opacity = [df_bar.loc[i, "p-value"].apply(lambda p: 1.0 if p < 0.05 else 0.35) if hasattr(df_bar.loc[i, "p-value"], "apply") else (1.0 if df_bar.loc[i, "p-value"] < 0.05 else 0.35) for i in subset_indices]
+            
+            fig_bar.update_layout(xaxis_title="Country Group", yaxis_title="Estimated Coefficient Value")
+            st.plotly_chart(fig_bar, use_container_width=True)
+            st.info("💡 **Visual Tip**: Faded/transparent bars represent coefficients that are **not** statistically significant ($p \ge 0.05$). Solid green bars show statistically significant positive relationships; solid red bars show statistically significant negative relationships.")
+            
+            # Add short text analysis based on selections
+            st.subheader("Key Findings & Economics Interpretation")
+            if selected_var == 'GDP_per_Capita':
+                st.markdown("""
+                * **GDP per Capita** shows a major **sign reversal**:
+                  * It is **positive and significant** in High-Income and Advanced Economies, indicating that wealthier nations have the capital capacity to transition to renewables.
+                  * It is **negative and significant** in Middle-Income and Low-Income Groups. As developing countries grow, their overall energy consumption rises rapidly. Because they scale up fossil-based grids (coal, gas, oil) faster than renewables to meet baseline electricity needs, the *percentage share* of renewables actually declines.
+                """)
+            elif selected_var == 'Financial_Development':
+                st.markdown("""
+                * **Financial Development** (domestic credit to private sector):
+                  * It is **statistically insignificant** in High-Income and Advanced Economies.
+                  * It is **strongly negative and highly significant** in developing groups (especially Low-Income, with a coefficient of $-0.29$). This indicates that financial markets in developing countries predominantly channel private credit to traditional carbon-heavy industries, mining, and fossil fuel power plants, rather than green energy.
+                """)
+            elif selected_var == 'Urbanization':
+                st.markdown("""
+                * **Urbanization** displays a stark **sign reversal**:
+                  * It is **positive and significant** in Advanced and High-Income countries, where urban centers act as hubs for green policy, service economies, and smart grids.
+                  * It is **strongly negative and highly significant** in developing and Low-Income countries. This is because rural populations in developing nations rely heavily on traditional biomass (wood/waste, which count as renewable energy), but when they migrate to cities, they transition to grid electricity (heavily fossil-fuel based) and fossil fuels for transportation and cooking, driving down the renewable share.
+                """)
+            elif selected_var == 'FDI':
+                st.markdown("""
+                * **FDI Inflows**:
+                  * It has a **negative** relationship in advanced and high-income countries.
+                  * It has a **strongly positive and significant** effect ($+0.42$) in Low-Income countries. This suggests that FDI is a major driver of green technology transfer to the poorest nations (e.g., through multilateral climate finance, development assistance, and foreign-backed wind/solar projects).
+                """)
+            elif selected_var == 'Trade_Openness':
+                st.markdown("""
+                * **Trade Openness**:
+                  * It is **positive and significant** in advanced economies (importing clean technologies) and low-income countries (opening access to clean equipment).
+                  * It is **negative and significant** in upper-middle and developing economies, which often engage in export-oriented manufacturing that relies heavily on cheap, fossil-based energy.
+                """)
+            else:
+                st.markdown("Select other variables to see their interpretations and how they compare across groups.")
+    else:
+        st.warning("Robustness results not found. Please click 'Run Robustness Analysis' in the sidebar to generate the sub-sample results.")
